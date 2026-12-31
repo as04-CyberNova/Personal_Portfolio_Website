@@ -26,6 +26,12 @@ const QUICK_PROMPTS = [
 
 function generateAIResponse(query) {
   const q = query.toLowerCase();
+  if (q.includes('why hire')) {
+    return 'Abhyudaya bridges raw data engineering (Python ETL + relational SQL Star Schemas) with executive BI storytelling (Power BI & Tableau)—proven across 1.5M+ rows to deliver measurable outcomes like +34% AOV lift, -18% patient no-shows, and 99.8% data accuracy.';
+  }
+  if (q.includes('power bi')) {
+    return 'Abhyudaya built the COVID-19 Analytics Dashboard in Power BI (paired with automated Python ETL scripts over 1.2M+ records and dynamic spatial maps) and applies DAX, Power Query, and Star Schema modeling for fast executive reporting.';
+  }
   if (q.includes('apple') || q.includes('aov') || q.includes('retail')) {
     return 'In the Apple Retail Analytics Case Study (300K+ transactions), Abhyudaya used Power Query & Tableau to isolate trade-in cohorts, uncovering a +34% AOV lift and 1.8x accessory attachment rate—directly informing bundle & inventory strategy.';
   }
@@ -61,8 +67,10 @@ export default function AIAssistantAndATS() {
   const runATSMatch = () => {
     const lower = jdText.toLowerCase();
     const matched = CANDIDATE_SKILLS.filter((s) => lower.includes(s));
-    const commonExtras = ['snowflake', 'dbt', 'airflow', 'spark', 'aws', 'looker', 'r ', 'scala'];
-    const missing = commonExtras.filter((s) => lower.includes(s)).map((s) => s.trim().toUpperCase());
+    const commonExtras = ['snowflake', 'dbt', 'airflow', 'spark', 'aws', 'looker', 'r', 'scala'];
+    const missing = commonExtras
+      .filter((s) => new RegExp(`\\b${s}\\b`, 'i').test(jdText))
+      .map((s) => s.toUpperCase());
 
     const baseScore = Math.min(98, Math.max(72, 68 + matched.length * 4 - missing.length * 5));
     const readiness = Math.min(97, baseScore + 3);

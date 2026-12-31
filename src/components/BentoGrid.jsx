@@ -13,6 +13,7 @@ const VisitorAnalytics = lazy(() => import('./VisitorAnalytics'));
 export default function BentoGrid() {
   const [projectFilter, setProjectFilter] = useState('all');
   const [interviewOpen, setInterviewOpen] = useState(false);
+  const [expandedCases, setExpandedCases] = useState({});
 
   // Projects data matching original files
   const projects = [
@@ -126,7 +127,7 @@ export default function BentoGrid() {
             </div>
 
             <div className="h-stats">
-              <div className="hst"><span className="hst-n">300K<span>+</span></span><span className="hst-l">Records Processed</span></div>
+              <div className="hst"><span className="hst-n">1.5M<span>+</span></span><span className="hst-l">Records Processed</span></div>
               <div className="hst"><span className="hst-n">3<span>+</span></span><span className="hst-l">BI Dashboards Built</span></div>
               <div className="hst"><span className="hst-n">99.8<span>%</span></span><span className="hst-l">Data Cleaning Accuracy</span></div>
               <div className="hst"><span className="hst-n">14<span>+</span></span><span className="hst-l">GitHub Repositories</span></div>
@@ -496,9 +497,16 @@ export default function BentoGrid() {
                 <span className={`tag ${project.tagClass || 'tag-tab'}`}><i className={project.iconClass}></i> {project.tech}</span>
                 <h3 style={{ margin: '0.8rem 0 0.4rem', fontSize: '1.25rem' }}>{project.title}</h3>
                 <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>{project.demo}</p>
-                <details className="case-study-details" onToggle={(e) => { if (e.currentTarget.open) trackEvent('Case Study', `Viewed ${project.title}`, project.id); }}>
+                <details
+                  className="case-study-details"
+                  onToggle={(e) => {
+                    const isOpen = e.currentTarget.open;
+                    setExpandedCases((prev) => ({ ...prev, [project.id]: isOpen }));
+                    if (isOpen) trackEvent('Case Study', `Viewed ${project.title}`, project.id);
+                  }}
+                >
                   <summary className="case-study-trigger" style={{ cursor: 'pointer', outline: 'none', color: 'var(--accent-primary)', fontSize: '0.85rem', fontWeight: 'bold' }}>
-                    VIEW BUSINESS CASE STUDY
+                    {expandedCases[project.id] ? 'HIDE BUSINESS CASE STUDY' : 'VIEW BUSINESS CASE STUDY'}
                   </summary>
                   <div className="case-study-content" style={{ marginTop: '1rem', borderTop: '1px solid var(--border)', paddingTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                     <p style={{ fontSize: '0.84rem', lineHeight: '1.5', margin: 0 }}><strong>Problem:</strong> {project.problem}</p>
@@ -532,7 +540,7 @@ export default function BentoGrid() {
       </Suspense>
 
       {/* Contact Section */}
-      <section id="contact" style={{ padding: '4rem 0' }}>
+      <section id="contact" style={{ padding: '6rem 0 4rem' }}>
         <div className="section-head">
           <p><i className="fa-solid fa-envelope"></i> GET IN TOUCH</p>
           <h2>Initiate Collaboration</h2>

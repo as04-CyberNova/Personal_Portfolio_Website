@@ -31,7 +31,6 @@ export default function ContactForm() {
       setName('');
       setEmail('');
       setMessage('');
-      setTimeout(() => setStatus({ type: '', text: '' }), 4000);
     } catch (error) {
       console.warn("API Transmission failed, executing client mailto fallback:", error);
       setStatus({ type: 'success', text: 'Opening your email client to send message...' });
@@ -40,7 +39,6 @@ export default function ContactForm() {
         setName('');
         setEmail('');
         setMessage('');
-        setStatus({ type: '', text: '' });
       }, 1500);
     } finally {
       setSubmitting(false);

@@ -78,3 +78,21 @@
     gap: 0.3rem !important;
   }
 }
+
+/* QA Fixes: Anchor scroll offset, sticky header opacity, and no-wrap nav links */
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+#header,
+#header.scrolled {
+  background: rgba(6, 10, 22, 0.96) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.nav-links a,
+.logo,
+.controls a {
+  white-space: nowrap;
+}

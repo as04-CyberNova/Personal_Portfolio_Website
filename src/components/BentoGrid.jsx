@@ -290,13 +290,13 @@ export default function BentoGrid() {
       </section>
 
       {/* Featured Web Dev & Full Stack Projects Section */}
-      <section id="web-projects" style={{ padding: '3rem 0' }}>
+      <section id="web-projects" style={{ padding: '3rem 0', maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
         <div className="section-head">
           <p><i className="fa-solid fa-code"></i> WEB &amp; FULL STACK ENGINEERING</p>
           <h2>Featured Web Dev &amp; Full Stack Projects</h2>
         </div>
 
-        <div className="projects-grid">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: '1.25rem' }}>
           {[
             {
               title: 'AI Mock Interview',
@@ -347,7 +347,21 @@ export default function BentoGrid() {
               repo: 'https://github.com/as04-CyberNova/Login_Form',
             },
           ].map((wp) => (
-            <div key={wp.title} className="project-card bento-item" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '0.85rem' }}>
+            <div
+              key={wp.title}
+              className="project-card bento-item"
+              style={{
+                padding: '1.4rem',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '1rem',
+                background: 'rgba(15, 23, 42, 0.78)',
+                border: '1px solid var(--border)',
+                borderTop: '2px solid var(--accent-primary)',
+                borderRadius: '16px',
+              }}
+            >
               <div>
                 <span className="tag tag-tab"><i className="fa-solid fa-laptop-code"></i> {wp.tech}</span>
                 <h3 style={{ margin: '0.8rem 0 0.4rem', fontSize: '1.2rem' }}>{wp.title}</h3>

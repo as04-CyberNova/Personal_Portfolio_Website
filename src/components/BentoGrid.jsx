@@ -296,7 +296,7 @@ export default function BentoGrid() {
           <h2>Featured Web Dev &amp; Full Stack Projects</h2>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
           {[
             {
               title: 'AI Mock Interview',

@@ -364,16 +364,28 @@ export default function BentoGrid() {
               }}
             >
               <div>
-                <span className="tag tag-tab"><i className="fa-solid fa-laptop-code"></i> {wp.tech}</span>
-                <h3 style={{ margin: '0.85rem 0 0.45rem', fontSize: '1.08rem', lineHeight: 1.3, wordBreak: 'break-word' }}>{wp.title}</h3>
-                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: 0 }}>{wp.desc}</p>
+                <span className="tag tag-tab" style={{ fontSize: '0.72rem' }}><i className="fa-solid fa-laptop-code"></i> {wp.tech}</span>
+                <h3 style={{ margin: '0.85rem 0 0.5rem', fontSize: '1.1rem', fontWeight: 700, color: '#f8fafc', textTransform: 'none', letterSpacing: '-0.01em', lineHeight: 1.35 }}>{wp.title}</h3>
+                <p style={{ fontSize: '0.84rem', color: '#94a3b8', lineHeight: 1.6, margin: 0 }}>{wp.desc}</p>
               </div>
               <a
                 href={wp.repo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary"
-                style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: '0.45rem', padding: '0.5rem 0.9rem', fontSize: '0.82rem' }}
+                style={{
+                  alignSelf: 'flex-start',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.45rem',
+                  padding: '0.5rem 1rem',
+                  borderRadius: '8px',
+                  background: 'rgba(99, 102, 241, 0.12)',
+                  border: '1px solid rgba(99, 102, 241, 0.35)',
+                  color: '#c7d2fe',
+                  fontSize: '0.8rem',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                }}
               >
                 <i className="fab fa-github"></i> View Repository
               </a>

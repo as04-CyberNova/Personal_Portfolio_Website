@@ -298,7 +298,6 @@ export default function BentoGrid() {
             <button className={`filter-btn ${projectFilter === 'all' ? 'active' : ''}`} onClick={() => setProjectFilter('all')}>ALL</button>
             <button className={`filter-btn ${projectFilter === 'pbi' ? 'active' : ''}`} onClick={() => setProjectFilter('pbi')}>POWER BI</button>
             <button className={`filter-btn ${projectFilter === 'tab' ? 'active' : ''}`} onClick={() => setProjectFilter('tab')}>TABLEAU</button>
-            <button className={`filter-btn ${projectFilter === 'py' ? 'active' : ''}`} onClick={() => setProjectFilter('py')}>PYTHON</button>
           </div>
         </div>
 

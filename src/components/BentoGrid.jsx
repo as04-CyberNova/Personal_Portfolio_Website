@@ -289,6 +289,84 @@ export default function BentoGrid() {
         </div>
       </section>
 
+      {/* Featured Web Dev & Full Stack Projects Section */}
+      <section id="web-projects" style={{ padding: '3rem 0' }}>
+        <div className="section-head">
+          <p><i className="fa-solid fa-code"></i> WEB &amp; FULL STACK ENGINEERING</p>
+          <h2>Featured Web Dev &amp; Full Stack Projects</h2>
+        </div>
+
+        <div className="projects-grid">
+          {[
+            {
+              title: 'AI Mock Interview',
+              tech: 'Full Stack • AI',
+              desc: 'Interactive AI-powered mock interview platform for practicing technical and behavioral questions with real-time feedback.',
+              repo: 'https://github.com/as04-CyberNova/AI_Mock_Interview',
+            },
+            {
+              title: 'Rate My Chances',
+              tech: 'Full Stack • Web App',
+              desc: 'Data-driven web application evaluating admission and career readiness chances based on user profile inputs.',
+              repo: 'https://github.com/as04-CyberNova/Rate_My_Chances',
+            },
+            {
+              title: 'Student Portal Dashboard',
+              tech: 'Frontend • Dashboard',
+              desc: 'Comprehensive student portal interface with course tracking, attendance overview, and academic progress modules.',
+              repo: 'https://github.com/as04-CyberNova/Student_Portal_Dashboard',
+            },
+            {
+              title: 'Student Dashboard UI',
+              tech: 'UI/UX • React / Web',
+              desc: 'Modern, responsive student dashboard UI featuring clean card layouts, navigation, and schedule widgets.',
+              repo: 'https://github.com/as04-CyberNova/Student_Dashboard_UI',
+            },
+            {
+              title: 'Student Feedback Form',
+              tech: 'Web App • Forms',
+              desc: 'Structured student feedback collection app with validation, rating controls, and clean submission flow.',
+              repo: 'https://github.com/as04-CyberNova/Student_Feedback_Form',
+            },
+            {
+              title: 'Responsive Landing Page',
+              tech: 'HTML • CSS • JS',
+              desc: 'Mobile-first responsive landing page built with modern layout grids, smooth transitions, and clean typography.',
+              repo: 'https://github.com/as04-CyberNova/Responsive_Landing_Page',
+            },
+            {
+              title: 'Login Form Redesigned',
+              tech: 'UI/UX • Modern Auth',
+              desc: 'Sleek redesigned authentication interface featuring glassmorphic styling, input states, and responsive layout.',
+              repo: 'https://github.com/as04-CyberNova/Login_Form_Redesigned',
+            },
+            {
+              title: 'Login Form',
+              tech: 'HTML • CSS • Auth UI',
+              desc: 'Clean, accessible login form component with structured validation and minimalist styling.',
+              repo: 'https://github.com/as04-CyberNova/Login_Form',
+            },
+          ].map((wp) => (
+            <div key={wp.title} className="project-card bento-item" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '0.85rem' }}>
+              <div>
+                <span className="tag tag-tab"><i className="fa-solid fa-laptop-code"></i> {wp.tech}</span>
+                <h3 style={{ margin: '0.8rem 0 0.4rem', fontSize: '1.2rem' }}>{wp.title}</h3>
+                <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>{wp.desc}</p>
+              </div>
+              <a
+                href={wp.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+                style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: '0.45rem', padding: '0.5rem 0.9rem', fontSize: '0.82rem' }}
+              >
+                <i className="fab fa-github"></i> View Repository
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Case Studies / Projects Section */}
       <section id="projects" style={{ padding: '3rem 0' }}>
         <div className="section-head">

@@ -296,99 +296,179 @@ export default function BentoGrid() {
           <h2>Featured Web Dev &amp; Full Stack Projects</h2>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))', gap: '1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '1.5rem' }}>
           {[
             {
               title: 'AI Mock Interview',
-              tech: 'Full Stack • AI',
-              desc: 'Interactive AI-powered mock interview platform for practicing technical and behavioral questions with real-time feedback.',
+              badge: 'FULL STACK + AI',
+              category: 'AI APPLICATION',
+              desc: 'Practice technical and behavioral interviews with AI-powered questions and real-time feedback.',
+              chips: ['AI-Powered', 'Real-time Feedback', 'Full Stack'],
               repo: 'https://github.com/as04-CyberNova/AI_Mock_Interview',
             },
             {
               title: 'Rate My Chances',
-              tech: 'Full Stack • Web App',
+              badge: 'FULL STACK + WEB APP',
+              category: 'PREDICTIVE WEB APP',
               desc: 'Data-driven web application evaluating admission and career readiness chances based on user profile inputs.',
+              chips: ['Profile Scoring', 'Interactive UI', 'Full Stack'],
               repo: 'https://github.com/as04-CyberNova/Rate_My_Chances',
             },
             {
               title: 'Student Portal Dashboard',
-              tech: 'Frontend • Dashboard',
+              badge: 'FRONTEND + DASHBOARD',
+              category: 'EDUCATION PORTAL',
               desc: 'Comprehensive student portal interface with course tracking, attendance overview, and academic progress modules.',
+              chips: ['Course Tracking', 'Attendance', 'Responsive'],
               repo: 'https://github.com/as04-CyberNova/Student_Portal_Dashboard',
             },
             {
               title: 'Student Dashboard UI',
-              tech: 'UI/UX • React / Web',
+              badge: 'UI/UX + REACT',
+              category: 'DASHBOARD SYSTEM',
               desc: 'Modern, responsive student dashboard UI featuring clean card layouts, navigation, and schedule widgets.',
+              chips: ['Card Layouts', 'Schedule Widgets', 'Modern UI'],
               repo: 'https://github.com/as04-CyberNova/Student_Dashboard_UI',
             },
             {
               title: 'Student Feedback Form',
-              tech: 'Web App • Forms',
+              badge: 'WEB APP + FORMS',
+              category: 'FORM ARCHITECTURE',
               desc: 'Structured student feedback collection app with validation, rating controls, and clean submission flow.',
+              chips: ['Validation', 'Rating Controls', 'Clean UX'],
               repo: 'https://github.com/as04-CyberNova/Student_Feedback_Form',
             },
             {
               title: 'Responsive Landing Page',
-              tech: 'HTML • CSS • JS',
+              badge: 'HTML + CSS + JS',
+              category: 'MARKETING SITE',
               desc: 'Mobile-first responsive landing page built with modern layout grids, smooth transitions, and clean typography.',
+              chips: ['Mobile-First', 'Modern Grids', 'Fast Load'],
               repo: 'https://github.com/as04-CyberNova/Responsive_Landing_Page',
             },
             {
               title: 'Login Form Redesigned',
-              tech: 'UI/UX • Modern Auth',
+              badge: 'UI/UX + AUTH',
+              category: 'AUTHENTICATION UI',
               desc: 'Sleek redesigned authentication interface featuring glassmorphic styling, input states, and responsive layout.',
+              chips: ['Glassmorphic', 'Input States', 'Responsive'],
               repo: 'https://github.com/as04-CyberNova/Login_Form_Redesigned',
             },
             {
               title: 'Login Form',
-              tech: 'HTML • CSS • Auth UI',
+              badge: 'HTML + CSS + AUTH',
+              category: 'AUTHENTICATION UI',
               desc: 'Clean, accessible login form component with structured validation and minimalist styling.',
+              chips: ['Accessible', 'Validation', 'Minimalist'],
               repo: 'https://github.com/as04-CyberNova/Login_Form',
             },
           ].map((wp) => (
             <div
               key={wp.title}
-              className="project-card bento-item"
+              className="bento-item"
               style={{
                 padding: '1.75rem',
                 boxSizing: 'border-box',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                gap: '1.1rem',
-                background: 'rgba(15, 23, 42, 0.78)',
-                border: '1px solid var(--border)',
-                borderTop: '2px solid var(--accent-primary)',
-                borderRadius: '16px',
+                gap: '1.25rem',
+                background: 'radial-gradient(circle at top right, rgba(120, 234, 219, 0.08), transparent 55%), #0C1221',
+                border: '1px solid #26364D',
+                borderRadius: '18px',
               }}
             >
               <div>
-                <span className="tag tag-tab" style={{ fontSize: '0.72rem' }}><i className="fa-solid fa-laptop-code"></i> {wp.tech}</span>
-                <h3 style={{ margin: '0.85rem 0 0.5rem', fontSize: '1.1rem', fontWeight: 700, color: '#f8fafc', textTransform: 'none', letterSpacing: '-0.01em', lineHeight: 1.35 }}>{wp.title}</h3>
-                <p style={{ fontSize: '0.84rem', color: '#94a3b8', lineHeight: 1.6, margin: 0 }}>{wp.desc}</p>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+                  <span style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    padding: '0.35rem 0.8rem',
+                    borderRadius: '8px',
+                    background: 'rgba(120, 234, 219, 0.08)',
+                    border: '1px solid rgba(120, 234, 219, 0.35)',
+                    color: '#78EADB',
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.06em',
+                  }}>
+                    ✦ {wp.badge}
+                  </span>
+                  <span style={{
+                    width: '38px',
+                    height: '38px',
+                    borderRadius: '10px',
+                    border: '1px solid #26364D',
+                    background: 'rgba(120, 234, 219, 0.04)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#78EADB',
+                    fontSize: '0.95rem',
+                  }}>
+                    ⌘
+                  </span>
+                </div>
+
+                <h3 style={{ margin: '0 0 0.6rem', fontSize: '1.35rem', fontWeight: 800, color: '#F7F9FF', textTransform: 'none', letterSpacing: '-0.02em', lineHeight: 1.25 }}>
+                  {wp.title}<span style={{ color: '#78EADB' }}>.</span>
+                </h3>
+                <p style={{ fontSize: '0.88rem', color: '#9BAEC5', lineHeight: 1.6, margin: '0 0 1.1rem' }}>{wp.desc}</p>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                  {wp.chips.map((chip) => (
+                    <span
+                      key={chip}
+                      style={{
+                        padding: '0.35rem 0.7rem',
+                        borderRadius: '8px',
+                        border: '1px solid #26364D',
+                        background: 'rgba(255, 255, 255, 0.02)',
+                        color: '#9BAEC5',
+                        fontSize: '0.75rem',
+                        fontWeight: 500,
+                      }}
+                    >
+                      {chip}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <a
-                href={wp.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  alignSelf: 'flex-start',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.45rem',
-                  padding: '0.5rem 1rem',
-                  borderRadius: '8px',
-                  background: 'rgba(99, 102, 241, 0.12)',
-                  border: '1px solid rgba(99, 102, 241, 0.35)',
-                  color: '#c7d2fe',
-                  fontSize: '0.8rem',
+
+              <div>
+                <a
+                  href={wp.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    padding: '0.65rem 1.25rem',
+                    borderRadius: '10px',
+                    background: '#78EADB',
+                    color: '#0C1221',
+                    fontSize: '0.85rem',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                  }}
+                >
+                  Explore Project ↗
+                </a>
+
+                <div style={{
+                  marginTop: '1.25rem',
+                  paddingTop: '0.9rem',
+                  borderTop: '1px solid #26364D',
+                  fontSize: '0.72rem',
                   fontWeight: 600,
-                  textDecoration: 'none',
-                }}
-              >
-                <i className="fab fa-github"></i> View Repository
-              </a>
+                  letterSpacing: '0.08em',
+                  color: '#9BAEC5',
+                }}>
+                  FEATURED PROJECT &nbsp;/&nbsp; {wp.category}
+                </div>
+              </div>
             </div>
           ))}
         </div>

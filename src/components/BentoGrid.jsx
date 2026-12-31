@@ -296,7 +296,7 @@ export default function BentoGrid() {
           <h2>Featured Web Dev &amp; Full Stack Projects</h2>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: '1.25rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))', gap: '1.5rem' }}>
           {[
             {
               title: 'AI Mock Interview',
@@ -351,11 +351,12 @@ export default function BentoGrid() {
               key={wp.title}
               className="project-card bento-item"
               style={{
-                padding: '1.4rem',
+                padding: '1.75rem',
+                boxSizing: 'border-box',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                gap: '1rem',
+                gap: '1.1rem',
                 background: 'rgba(15, 23, 42, 0.78)',
                 border: '1px solid var(--border)',
                 borderTop: '2px solid var(--accent-primary)',
@@ -364,8 +365,8 @@ export default function BentoGrid() {
             >
               <div>
                 <span className="tag tag-tab"><i className="fa-solid fa-laptop-code"></i> {wp.tech}</span>
-                <h3 style={{ margin: '0.8rem 0 0.4rem', fontSize: '1.2rem' }}>{wp.title}</h3>
-                <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>{wp.desc}</p>
+                <h3 style={{ margin: '0.85rem 0 0.45rem', fontSize: '1.08rem', lineHeight: 1.3, wordBreak: 'break-word' }}>{wp.title}</h3>
+                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: 0 }}>{wp.desc}</p>
               </div>
               <a
                 href={wp.repo}

@@ -10,14 +10,19 @@ export default function App() {
       const link = e.target.closest('a');
       if (link && link.hash && link.hash.startsWith('#')) {
         e.preventDefault();
+        if (link.hash === '#home') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.history.pushState(null, null, link.hash);
+          return;
+        }
         const targetElement = document.querySelector(link.hash);
         if (targetElement) {
-          const headerOffset = 80;
+          const headerOffset = 100;
           const elementPosition = targetElement.getBoundingClientRect().top;
           const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
           window.scrollTo({
-            top: offsetPosition,
+            top: Math.max(0, offsetPosition),
             behavior: 'smooth'
           });
 
